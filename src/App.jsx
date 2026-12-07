@@ -18,7 +18,7 @@ import { Container } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 axios.defaults.baseURL =
-  process.env.NODE_ENV === "development"
+  import.meta.env.DEV
     ? "http://localhost:3000"
     : "https://mini-capstone-api-mhoi.onrender.com";
 
@@ -59,8 +59,8 @@ const router = createBrowserRouter([
 ]);
 
 function ErrorBooundary() {
-  let error = useRouteError();
-  console.error("The ERROR IS", error, error.response.status);
+  const error = useRouteError();
+  console.error("The ERROR IS", error, error?.response?.status);
   if (error?.response?.status === 401) {
     return <Navigate to="/login" replace={true} />;
   }
